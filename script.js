@@ -1,6 +1,13 @@
+/* =====================================================================
+ * Contact Form Endpoint (Formspree)
+ * Configured with Ravi's live Formspree endpoint (formspree.io)
+ * so visitor messages go straight to your Outlook or Gmail inbox.
+ * ===================================================================== */
+const CONTACT_FORM_ENDPOINT = "https://formspree.io/f/xvkrngpz";
+
 /* Ravi Teja Jyothula — Lightweight Vanilla JS (Zero Dependencies)
- * Features: Image Lightbox Modal (carousel + gallery), Instagram Carousel Sample
- * (prev/next, progress dots, touch swipe, arrow keys), Case Study Filter/Search,
+ * Features: Floating Contact Me Chat Bubble, Image Lightbox Modal
+ * (carousel + gallery), Instagram Carousel Sample, Case Study Filter/Search,
  * Coursework Filter/Search, and single-file preview tab switching.
  */
 (function () {
@@ -14,7 +21,135 @@
     }
   }
 
-  /* ---------- 1. Image Lightbox / Modal ---------- */
+  /* ---------- 1. Floating Contact Me Chat Bubble ---------- */
+  function initContactBubble() {
+    if (document.querySelector(".chat-fab")) return;
+
+    var fab = document.createElement("button");
+    fab.type = "button";
+    fab.className = "chat-fab";
+    fab.setAttribute("aria-label", "Contact Ravi");
+    fab.setAttribute("aria-expanded", "false");
+    fab.setAttribute("aria-controls", "contact-chat-popup");
+    fab.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>' +
+      '</svg>' +
+      '<span>Contact me</span>';
+
+    var popup = document.createElement("div");
+    popup.id = "contact-chat-popup";
+    popup.className = "chat-popup";
+    popup.setAttribute("role", "dialog");
+    popup.setAttribute("aria-modal", "false");
+    popup.setAttribute("aria-label", "Send Ravi a message");
+    popup.innerHTML =
+      '<div class="chat-popup-header">' +
+      '  <h2 class="chat-popup-title">Message Ravi</h2>' +
+      '  <button type="button" class="chat-popup-close" aria-label="Close contact form">&times;</button>' +
+      '</div>' +
+      '<form class="chat-popup-body" id="contact-bubble-form">' +
+      '  <div class="chat-field">' +
+      '    <label for="cb-name">Name</label>' +
+      '    <input id="cb-name" name="name" type="text" required placeholder="Your name">' +
+      '  </div>' +
+      '  <div class="chat-field">' +
+      '    <label for="cb-email">Email</label>' +
+      '    <input id="cb-email" name="email" type="email" required placeholder="you@company.com">' +
+      '  </div>' +
+      '  <div class="chat-field">' +
+      '    <label for="cb-message">Message</label>' +
+      '    <textarea id="cb-message" name="message" rows="3" required placeholder="Write a quick message..."></textarea>' +
+      '  </div>' +
+      '  <button type="submit" class="chat-submit">Send Message</button>' +
+      '  <p class="chat-status" id="cb-status" role="status" aria-live="polite"></p>' +
+      '</form>';
+
+    document.body.appendChild(fab);
+    document.body.appendChild(popup);
+
+    var closeBtn = popup.querySelector(".chat-popup-close");
+    var form = popup.querySelector("#contact-bubble-form");
+    var submitBtn = popup.querySelector(".chat-submit");
+    var statusEl = popup.querySelector("#cb-status");
+    var nameInput = popup.querySelector("#cb-name");
+
+    function setOpen(isOpen) {
+      popup.classList.toggle("open", isOpen);
+      fab.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      if (isOpen && nameInput) {
+        try { nameInput.focus(); } catch (err) { /* ignore */ }
+      }
+    }
+
+    function showStatus(type, htmlMsg) {
+      statusEl.className = "chat-status show " + type;
+      statusEl.innerHTML = htmlMsg;
+    }
+
+    fab.addEventListener("click", function () {
+      setOpen(!popup.classList.contains("open"));
+    });
+    closeBtn.addEventListener("click", function () {
+      setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && popup.classList.contains("open")) {
+        setOpen(false);
+      }
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var fallback =
+        ' Direct email fallback: <a href="mailto:raviteja.jyothula@outlook.com">raviteja.jyothula@outlook.com</a>.';
+
+      if (!CONTACT_FORM_ENDPOINT || CONTACT_FORM_ENDPOINT.indexOf("YOUR_FORM_ID") !== -1) {
+        showStatus(
+          "err",
+          "Form endpoint isn't configured yet (replace <code>YOUR_FORM_ID</code> in <code>script.js</code>)." + fallback
+        );
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      statusEl.className = "chat-status";
+      statusEl.textContent = "";
+
+      var payload = {
+        name: (form.name.value || "").trim(),
+        email: (form.email.value || "").trim(),
+        message: (form.message.value || "").trim()
+      };
+
+      fetch(CONTACT_FORM_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          if (res.ok) {
+            form.reset();
+            showStatus("ok", "<strong>Sent!</strong> Thanks for reaching out &mdash; your message has been delivered.");
+          } else {
+            showStatus("err", "Could not send message right now (status " + res.status + ")." + fallback);
+          }
+        })
+        .catch(function () {
+          showStatus("err", "Network error while sending." + fallback);
+        })
+        .then(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send Message";
+        });
+    });
+  }
+
+  /* ---------- 2. Image Lightbox / Modal ---------- */
   function initLightbox() {
     var backdrop = document.createElement("div");
     backdrop.className = "lightbox-backdrop";
@@ -119,7 +254,7 @@
     });
   }
 
-  /* ---------- 2. Instagram Carousel Sample ---------- */
+  /* ---------- 3. Instagram Carousel Sample ---------- */
   function initIgCarousel() {
     var carousels = Array.prototype.slice.call(document.querySelectorAll("[data-ig-carousel]"));
     for (var c = 0; c < carousels.length; c++) {
@@ -187,7 +322,7 @@
     }
   }
 
-  /* ---------- 3. Case Studies Search & Filter (17) ---------- */
+  /* ---------- 4. Case Studies Search & Filter (17) ---------- */
   function initCaseStudyFilter() {
     var input = document.getElementById("cs-search");
     var countEl = document.getElementById("cs-count");
@@ -236,7 +371,7 @@
     applyFilter();
   }
 
-  /* ---------- 4. University Courses Search & Filter (78) ---------- */
+  /* ---------- 5. University Courses Search & Filter (78) ---------- */
   function initCourseFilter() {
     var input = document.getElementById("course-search");
     var countEl = document.getElementById("course-count");
@@ -294,7 +429,7 @@
     applyFilter();
   }
 
-  /* ---------- 5. Single-File Preview Tab Navigation ---------- */
+  /* ---------- 6. Single-File Preview Tab Navigation ---------- */
   function initPreviewTabs() {
     var panels = document.querySelectorAll(".page-panel");
     if (!panels.length) return;
@@ -352,6 +487,7 @@
   }
 
   function boot() {
+    initContactBubble();
     initIgCarousel();
     initLightbox();
     initCaseStudyFilter();
