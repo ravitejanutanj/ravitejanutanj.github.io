@@ -1,6 +1,7 @@
 /* Ravi Teja Jyothula — Lightweight Vanilla JS (Zero Dependencies)
- * Features: Image Lightbox Modal, Case Study Filter/Search, Coursework Filter/Search,
- * and optional single-file preview tab switching.
+ * Features: Image Lightbox Modal (carousel + gallery), Instagram Carousel Sample
+ * (prev/next, progress dots, touch swipe, arrow keys), Case Study Filter/Search,
+ * Coursework Filter/Search, and single-file preview tab switching.
  */
 (function () {
   "use strict";
@@ -15,9 +16,6 @@
 
   /* ---------- 1. Image Lightbox / Modal ---------- */
   function initLightbox() {
-    var imgs = Array.prototype.slice.call(document.querySelectorAll(".gallery-card .gallery-img-wrap img"));
-    if (!imgs.length) return;
-
     var backdrop = document.createElement("div");
     backdrop.className = "lightbox-backdrop";
     backdrop.setAttribute("role", "dialog");
@@ -37,9 +35,17 @@
 
     var modalImg = backdrop.querySelector(".lightbox-img");
     var captionEl = backdrop.querySelector(".lightbox-caption");
+    var activeGroup = [];
     var currentIdx = 0;
 
     function getMeta(img) {
+      var slide = img.closest ? img.closest(".ig-slide") : null;
+      if (slide) {
+        return {
+          title: slide.getAttribute("data-slide-title") || (img.getAttribute("alt") || ""),
+          desc: slide.getAttribute("data-slide-desc") || ""
+        };
+      }
       var card = img.closest ? img.closest(".gallery-card") : null;
       var titleEl = card ? card.querySelector("h3") : null;
       var descEl = card ? card.querySelector(".gallery-body p") : null;
@@ -49,17 +55,19 @@
       };
     }
 
-    function openAt(idx) {
-      if (idx < 0) idx = imgs.length - 1;
-      if (idx >= imgs.length) idx = 0;
+    function openGroupAt(group, idx) {
+      if (!group.length) return;
+      activeGroup = group;
+      if (idx < 0) idx = activeGroup.length - 1;
+      if (idx >= activeGroup.length) idx = 0;
       currentIdx = idx;
-      var img = imgs[currentIdx];
+      var img = activeGroup[currentIdx];
       var meta = getMeta(img);
       modalImg.src = img.currentSrc || img.src;
       modalImg.alt = img.alt || meta.title;
       captionEl.innerHTML = "";
       var strong = document.createElement("strong");
-      strong.textContent = meta.title + " (" + (currentIdx + 1) + " / " + imgs.length + ")";
+      strong.textContent = meta.title + " (" + (currentIdx + 1) + " / " + activeGroup.length + ")";
       captionEl.appendChild(strong);
       if (meta.desc) {
         var small = document.createElement("small");
@@ -74,18 +82,24 @@
       modalImg.src = "";
     }
 
-    for (var i = 0; i < imgs.length; i++) {
-      (function (index, image) {
-        image.setAttribute("tabindex", "0");
-        image.addEventListener("click", function () { openAt(index); });
-        image.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openAt(index);
-          }
-        });
-      })(i, imgs[i]);
+    function bindGroup(selector) {
+      var imgs = Array.prototype.slice.call(document.querySelectorAll(selector));
+      for (var i = 0; i < imgs.length; i++) {
+        (function (index, image) {
+          image.setAttribute("tabindex", "0");
+          image.addEventListener("click", function () { openGroupAt(imgs, index); });
+          image.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openGroupAt(imgs, index);
+            }
+          });
+        })(i, imgs[i]);
+      }
     }
+
+    bindGroup(".ig-slide img");
+    bindGroup(".gallery-card .gallery-img-wrap img");
 
     backdrop.addEventListener("click", function (e) {
       if (e.target === backdrop) { close(); return; }
@@ -93,19 +107,87 @@
       if (!btn) return;
       var action = btn.getAttribute("data-lb");
       if (action === "close") close();
-      else if (action === "prev") openAt(currentIdx - 1);
-      else if (action === "next") openAt(currentIdx + 1);
+      else if (action === "prev") openGroupAt(activeGroup, currentIdx - 1);
+      else if (action === "next") openGroupAt(activeGroup, currentIdx + 1);
     });
 
     document.addEventListener("keydown", function (e) {
       if (!backdrop.classList.contains("open")) return;
       if (e.key === "Escape") close();
-      else if (e.key === "ArrowLeft") openAt(currentIdx - 1);
-      else if (e.key === "ArrowRight") openAt(currentIdx + 1);
+      else if (e.key === "ArrowLeft") openGroupAt(activeGroup, currentIdx - 1);
+      else if (e.key === "ArrowRight") openGroupAt(activeGroup, currentIdx + 1);
     });
   }
 
-  /* ---------- 2. Case Studies Search & Filter (17) ---------- */
+  /* ---------- 2. Instagram Carousel Sample ---------- */
+  function initIgCarousel() {
+    var carousels = Array.prototype.slice.call(document.querySelectorAll("[data-ig-carousel]"));
+    for (var c = 0; c < carousels.length; c++) {
+      (function (root) {
+        var track = root.querySelector("[data-ig-track]");
+        var viewport = root.querySelector(".ig-viewport");
+        var slides = Array.prototype.slice.call(root.querySelectorAll(".ig-slide"));
+        var dots = Array.prototype.slice.call(root.querySelectorAll("[data-ig-dot]"));
+        var prevBtn = root.querySelector("[data-ig-prev]");
+        var nextBtn = root.querySelector("[data-ig-next]");
+        var badge = root.querySelector("[data-ig-badge]");
+        var titleEl = root.querySelector("[data-ig-title]");
+        var descEl = root.querySelector("[data-ig-desc]");
+        if (!track || !slides.length) return;
+
+        var idx = 0;
+
+        function goTo(newIdx) {
+          if (newIdx < 0) newIdx = slides.length - 1;
+          if (newIdx >= slides.length) newIdx = 0;
+          idx = newIdx;
+          track.style.transform = "translateX(-" + (idx * 100) + "%)";
+          if (badge) badge.textContent = (idx + 1) + " / " + slides.length;
+          if (titleEl) titleEl.textContent = slides[idx].getAttribute("data-slide-title") || "";
+          if (descEl) descEl.textContent = slides[idx].getAttribute("data-slide-desc") || "";
+          for (var i = 0; i < dots.length; i++) {
+            var isActive = i === idx;
+            dots[i].classList.toggle("active", isActive);
+            if (isActive) dots[i].setAttribute("aria-current", "true");
+            else dots[i].removeAttribute("aria-current");
+          }
+        }
+
+        if (prevBtn) prevBtn.addEventListener("click", function () { goTo(idx - 1); });
+        if (nextBtn) nextBtn.addEventListener("click", function () { goTo(idx + 1); });
+        for (var d = 0; d < dots.length; d++) {
+          (function (dotIdx) {
+            dots[dotIdx].addEventListener("click", function () { goTo(dotIdx); });
+          })(d);
+        }
+
+        if (viewport) {
+          viewport.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowLeft") { e.preventDefault(); goTo(idx - 1); }
+            else if (e.key === "ArrowRight") { e.preventDefault(); goTo(idx + 1); }
+          });
+
+          var touchStartX = null;
+          viewport.addEventListener("touchstart", function (e) {
+            if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+          }, { passive: true });
+          viewport.addEventListener("touchend", function (e) {
+            if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+            var dx = e.changedTouches[0].clientX - touchStartX;
+            touchStartX = null;
+            if (Math.abs(dx) > 40) {
+              if (dx < 0) goTo(idx + 1);
+              else goTo(idx - 1);
+            }
+          }, { passive: true });
+        }
+
+        goTo(0);
+      })(carousels[c]);
+    }
+  }
+
+  /* ---------- 3. Case Studies Search & Filter (17) ---------- */
   function initCaseStudyFilter() {
     var input = document.getElementById("cs-search");
     var countEl = document.getElementById("cs-count");
@@ -154,7 +236,7 @@
     applyFilter();
   }
 
-  /* ---------- 3. University Courses Search & Filter (78) ---------- */
+  /* ---------- 4. University Courses Search & Filter (78) ---------- */
   function initCourseFilter() {
     var input = document.getElementById("course-search");
     var countEl = document.getElementById("course-count");
@@ -212,7 +294,7 @@
     applyFilter();
   }
 
-  /* ---------- 4. Single-File Preview Tab Navigation ---------- */
+  /* ---------- 5. Single-File Preview Tab Navigation ---------- */
   function initPreviewTabs() {
     var panels = document.querySelectorAll(".page-panel");
     if (!panels.length) return;
@@ -270,6 +352,7 @@
   }
 
   function boot() {
+    initIgCarousel();
     initLightbox();
     initCaseStudyFilter();
     initCourseFilter();

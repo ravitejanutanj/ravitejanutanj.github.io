@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Images | Ravi Teja Jyothula</title>
+  <title>Images &amp; Creative Assets | Ravi Teja Jyothula</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,11 +11,11 @@
     <div class="header-inner">
       <a href="index.html" class="brand">Ravi Teja Jyothula</a>
       <nav class="nav" aria-label="Primary navigation">
-      <a href="index.html">Home</a>
-      <a href="images.html" class="active" aria-current="page">Images</a>
-      <a href="case-study.html">Case Study</a>
-      <a href="marketing-projects.html">Marketing Projects</a>
-      <a href="certifications.html">Certifications</a>
+        <a href="index.html">Home</a>
+        <a href="images.html" class="active" aria-current="page">Images</a>
+        <a href="case-study.html">Case Study</a>
+        <a href="marketing-projects.html">Marketing Projects</a>
+        <a href="certifications.html">Certifications</a>
       </nav>
     </div>
   </header>
@@ -23,16 +23,79 @@
   <main class="container">
     <div class="page-header">
       <h1>Images &amp; Creative Assets</h1>
-      <p>Selected brand marks, campaign posters, retail promotional graphics, and social media creatives sourced directly from the Google Drive <strong>Portfolio</strong> folder, including <strong>SP studios</strong> identity assets.</p>
+      <p>Featured interactive Instagram carousel sample plus selected brand marks, campaign posters, and retail promotional graphics sourced directly from the Google Drive <strong>Portfolio</strong> folder, including <strong>SP studios</strong> identity assets.</p>
     </div>
 
-    <div class="callout">
-      <p class="small" style="margin:0;">
-        All 10 images below are compressed, web-ready JPEG copies saved in <code>assets/</code> (max 1200px wide) with lazy loading for fast GitHub Pages performance. To add more creatives, drop new files into <code>assets/</code> and add a card entry in <code>images.html</code>.
-      </p>
-    </div>
+    <section class="section" aria-labelledby="ig-carousel-heading">
+      <h2 id="ig-carousel-heading">Exam Tips Series &mdash; Interactive Instagram Carousel Sample</h2>
+      <p class="muted small">Designed for the Bob Gaglardi School of Business &amp; Economics finals campaign (1080&times;1080 square social format). Use the arrows, progress dots, swipe gestures, or left/right arrow keys to browse all 7 slides. Click any slide to open the zoom lightbox.</p>
+
+      <div class="ig-carousel-card" data-ig-carousel>
+        <div class="ig-header">
+          <div class="ig-header-left">
+            <div class="ig-avatar" aria-hidden="true">TRU</div>
+            <div>
+              <p class="ig-title">Exam Tips Series &middot; Instagram Carousel Sample</p>
+              <p class="ig-subtitle">Bob Gaglardi School of Business &amp; Economics</p>
+            </div>
+          </div>
+          <span class="ig-badge" data-ig-badge>1 / 7</span>
+        </div>
+
+        <div class="ig-viewport" tabindex="0" aria-label="Exam Tips Instagram carousel slides. Use left and right arrow keys to navigate.">
+          <div class="ig-track" data-ig-track>
+            <figure class="ig-slide" data-slide-title="Slide 1: Gear-Up for Finals — Cover" data-slide-desc="Bob Gaglardi School of Business & Economics exam-prep carousel cover featuring a motivational quote and 'Ace Your Exams with These Pro Tips!' headline.">
+              <img src="assets/exam-tips-01.jpg" alt="Slide 1: Gear-Up for Finals — Cover — Exam Tips Instagram Carousel Slide 1 of 7" loading="eager">
+            </figure>
+            <figure class="ig-slide" data-slide-title="Slide 2: Plan Your Study Schedule" data-slide-desc="Break down study sessions into manageable chunks. Short, focused bursts are more effective than marathon cramming.">
+              <img src="assets/exam-tips-02.jpg" alt="Slide 2: Plan Your Study Schedule — Exam Tips Instagram Carousel Slide 2 of 7" loading="lazy">
+            </figure>
+            <figure class="ig-slide" data-slide-title="Slide 3: Stay Hydrated" data-slide-desc="Self-care reminder to keep hydrated, take short breaks, and recharge your brain while studying.">
+              <img src="assets/exam-tips-03.jpg" alt="Slide 3: Stay Hydrated — Exam Tips Instagram Carousel Slide 3 of 7" loading="lazy">
+            </figure>
+            <figure class="ig-slide" data-slide-title="Slide 4: Teach the Material" data-slide-desc="Explaining concepts to a friend or even to yourself helps deepen understanding.">
+              <img src="assets/exam-tips-04.jpg" alt="Slide 4: Teach the Material — Exam Tips Instagram Carousel Slide 4 of 7" loading="lazy">
+            </figure>
+            <figure class="ig-slide" data-slide-title="Slide 5: Prioritize Tough Topics" data-slide-desc="Tackle the most challenging subjects first while your energy is high.">
+              <img src="assets/exam-tips-05.jpg" alt="Slide 5: Prioritize Tough Topics — Exam Tips Instagram Carousel Slide 5 of 7" loading="lazy">
+            </figure>
+            <figure class="ig-slide" data-slide-title="Slide 6: Get Enough Sleep" data-slide-desc="Quality sleep supports memory consolidation during exam week.">
+              <img src="assets/exam-tips-06.jpg" alt="Slide 6: Get Enough Sleep — Exam Tips Instagram Carousel Slide 6 of 7" loading="lazy">
+            </figure>
+            <figure class="ig-slide" data-slide-title="Slide 7: All the Best — Closing" data-slide-desc="Closing encouragement slide for the Bob Gaglardi School of Business & Economics finals campaign.">
+              <img src="assets/exam-tips-07.jpg" alt="Slide 7: All the Best — Closing — Exam Tips Instagram Carousel Slide 7 of 7" loading="lazy">
+            </figure>
+          </div>
+          <button type="button" class="ig-nav-btn ig-prev" data-ig-prev aria-label="Previous slide">&lsaquo;</button>
+          <button type="button" class="ig-nav-btn ig-next" data-ig-next aria-label="Next slide">&rsaquo;</button>
+        </div>
+
+        <div class="ig-dots" role="tablist" aria-label="Carousel slide indicators">
+          <button type="button" class="ig-dot active" data-ig-dot="0" aria-label="Go to slide 1" aria-current="true"></button>
+          <button type="button" class="ig-dot" data-ig-dot="1" aria-label="Go to slide 2"></button>
+          <button type="button" class="ig-dot" data-ig-dot="2" aria-label="Go to slide 3"></button>
+          <button type="button" class="ig-dot" data-ig-dot="3" aria-label="Go to slide 4"></button>
+          <button type="button" class="ig-dot" data-ig-dot="4" aria-label="Go to slide 5"></button>
+          <button type="button" class="ig-dot" data-ig-dot="5" aria-label="Go to slide 6"></button>
+          <button type="button" class="ig-dot" data-ig-dot="6" aria-label="Go to slide 7"></button>
+        </div>
+
+        <div class="ig-caption">
+          <p class="ig-caption-slide"><strong data-ig-title>Slide 1: Gear-Up for Finals — Cover</strong></p>
+          <p class="ig-caption-body" data-ig-desc>Bob Gaglardi School of Business & Economics exam-prep carousel cover featuring a motivational quote and 'Ace Your Exams with These Pro Tips!' headline.</p>
+          <p class="ig-hint">Sample social media carousel created as part of student marketing content design &middot; Click any slide to zoom.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="section">
+      <h2>Standalone Portfolio Graphics &amp; Brand Assets (8 Items)</h2>
+      <div class="callout">
+        <p class="small" style="margin:0;">
+          All images below are compressed, web-ready JPEG copies saved in <code>assets/</code> with lazy loading for fast GitHub Pages performance. Click any image to open the full-screen black-overlay zoom viewer.
+        </p>
+      </div>
+
       <div class="gallery-grid">
         <article class="gallery-card">
           <div class="gallery-img-wrap">
@@ -40,18 +103,18 @@
           </div>
           <div class="gallery-body">
             <span class="tag">SP Studios [IR]</span>
-            <h3>SP Studios — Brand Identity Mark (Primary Logo)</h3>
-            <p>Brand identity logo created for SP Studios, a dubbing and media training studio. Stored in the Portfolio / SP studios folder.</p>
+            <h3>SP Studios &mdash; Brand Identity Mark (Primary Logo)</h3>
+            <p>Brand identity logo created for SP Studios [IR] (Aug 2019 &ndash; Nov 2019).</p>
           </div>
         </article>
         <article class="gallery-card">
           <div class="gallery-img-wrap">
-            <img src="assets/sp-studios-logo-2.jpg" alt="SP Studios — Widescreen Title & Brand Lockup" loading="lazy">
+            <img src="assets/sp-studios-logo-2.jpg" alt="SP Studios — Widescreen Title &amp; Brand Lockup" loading="lazy">
           </div>
           <div class="gallery-body">
             <span class="tag">SP Studios [IR]</span>
-            <h3>SP Studios — Widescreen Title & Brand Lockup</h3>
-            <p>16:9 widescreen studio identity lockup prepared for digital and video branding.</p>
+            <h3>SP Studios &mdash; Widescreen Title &amp; Brand Lockup</h3>
+            <p>Widescreen visual identity variation used across video intros and brand presentations.</p>
           </div>
         </article>
         <article class="gallery-card">
@@ -59,9 +122,9 @@
             <img src="assets/orange-door-silent-auction.jpg" alt="Orange Door Silent Auction — Donation Poster" loading="lazy">
           </div>
           <div class="gallery-body">
-            <span class="tag">Community Investment</span>
-            <h3>Orange Door Silent Auction — Donation Poster</h3>
-            <p>Promotional flyer inviting community donations for the Orange Door silent auction supporting A Way Home.</p>
+            <span class="tag">Community Campaign</span>
+            <h3>Orange Door Silent Auction &mdash; Donation Poster</h3>
+            <p>In-store fundraising poster supporting The Home Depot Orange Door Project campaign.</p>
           </div>
         </article>
         <article class="gallery-card">
@@ -69,9 +132,9 @@
             <img src="assets/orange-door-bake-sale.jpg" alt="Orange Door Bake Sale — Volunteer Recruitment Poster" loading="lazy">
           </div>
           <div class="gallery-body">
-            <span class="tag">Community Investment</span>
-            <h3>Orange Door Bake Sale — Volunteer Recruitment Poster</h3>
-            <p>Associate volunteer callout poster designed for The Orange Door fundraising bake sale.</p>
+            <span class="tag">Community Campaign</span>
+            <h3>Orange Door Bake Sale &mdash; Volunteer Recruitment Poster</h3>
+            <p>Associate engagement graphic promoting volunteer participation for the store bake sale fundraiser.</p>
           </div>
         </article>
         <article class="gallery-card">
@@ -79,9 +142,9 @@
             <img src="assets/team-depot-mary-street.jpg" alt="Team Depot Volunteer Event — Mary Street Centre" loading="lazy">
           </div>
           <div class="gallery-body">
-            <span class="tag">Community Investment</span>
-            <h3>Team Depot Volunteer Event — Mary Street Centre</h3>
-            <p>Event poster recruiting Team Depot volunteers to build a shed for the Mary Street Centre (Sep 2026).</p>
+            <span class="tag">Team Depot</span>
+            <h3>Team Depot Volunteer Event &mdash; Mary Street Centre</h3>
+            <p>Event photo highlighting community volunteer support coordinated through Team Depot.</p>
           </div>
         </article>
         <article class="gallery-card">
@@ -89,9 +152,9 @@
             <img src="assets/orange-day-lunch.jpg" alt="Orange Day Lunch — Fundraiser Menu Graphic" loading="lazy">
           </div>
           <div class="gallery-body">
-            <span class="tag">Community Investment</span>
-            <h3>Orange Day Lunch — Fundraiser Menu Graphic</h3>
-            <p>Fundraising lunch promotional poster featuring Samosa Chaat ($5) with proceeds donated to A Way Home.</p>
+            <span class="tag">Community Campaign</span>
+            <h3>Orange Day Lunch &mdash; Fundraiser Menu Graphic</h3>
+            <p>Promotional menu poster designed for an in-store charity lunch fundraiser.</p>
           </div>
         </article>
         <article class="gallery-card">
@@ -100,8 +163,8 @@
           </div>
           <div class="gallery-body">
             <span class="tag">Retail Promotion</span>
-            <h3>Retail Spring Sale — Credit Card Offer Poster</h3>
-            <p>Seasonal promotional graphic highlighting the April 29 – May 04 spring sale credit card offer.</p>
+            <h3>Retail Spring Sale &mdash; Credit Card Offer Poster</h3>
+            <p>Seasonal promotional graphic highlighting the April 29 &ndash; May 04 spring sale credit card offer.</p>
           </div>
         </article>
         <article class="gallery-card">
@@ -110,38 +173,12 @@
           </div>
           <div class="gallery-body">
             <span class="tag">Marketing Creative</span>
-            <h3>Elevator Pitch — Business Student Event Graphic</h3>
-            <p>Event registration poster designed for the Bob Gaglardi School of Business & Economics.</p>
-          </div>
-        </article>
-        <article class="gallery-card">
-          <div class="gallery-img-wrap">
-            <img src="assets/tru-finals-cover.jpg" alt="Gear-Up for Finals — Carousel Cover Graphic" loading="lazy">
-          </div>
-          <div class="gallery-body">
-            <span class="tag">Social Media Content</span>
-            <h3>Gear-Up for Finals — Carousel Cover Graphic</h3>
-            <p>Lead slide of an 8-part social media exam-prep carousel created for business students.</p>
-          </div>
-        </article>
-        <article class="gallery-card">
-          <div class="gallery-img-wrap">
-            <img src="assets/tru-study-schedule.jpg" alt="Plan Your Study Schedule — Carousel Slide" loading="lazy">
-          </div>
-          <div class="gallery-body">
-            <span class="tag">Social Media Content</span>
-            <h3>Plan Your Study Schedule — Carousel Slide</h3>
-            <p>Infographic slide breaking down focused study sessions as part of the finals tips carousel.</p>
+            <h3>Elevator Pitch &mdash; Business Student Event Graphic</h3>
+            <p>Event registration poster designed for the Bob Gaglardi School of Business &amp; Economics.</p>
           </div>
         </article>
       </div>
     </section>
-
-    <div class="btn-row">
-      <a href="index.html" class="btn btn-primary">&larr; Back to Home</a>
-      <a href="case-study.html" class="btn">View All Case Studies</a>
-      <a href="marketing-projects.html" class="btn">View Marketing Projects</a>
-    </div>
   </main>
 
   <footer class="site-footer">
